@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   CampusPass design tokens
+   Use them as Tailwind classes: bg-brand-500, text-ink-900,
+   font-display, rounded-panel, shadow-lift ...
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Manrope Variable", ui-sans-serif, sans-serif;
+
+  /* Brand crimson – primary actions, active states */
+  --color-brand-50: #fdeef0;
+  --color-brand-100: #fad5da;
+  --color-brand-200: #f4a9b3;
+  --color-brand-500: #d7263d;
+  --color-brand-600: #bb1d33;
+  --color-brand-700: #96172a;
+
+  /* Stage gold – ONLY for VIP / featured, never for general UI */
+  --color-gold-100: #fff3cc;
+  --color-gold-400: #f2a900;
+  --color-gold-700: #8a6100;
+
+  /* Ink – text, borders, surfaces */
+  --color-ink-950: #10121a;
+  --color-ink-900: #1a1d29;
+  --color-ink-800: #262a3a;
+  --color-ink-700: #3d4254;
+  --color-ink-500: #6a7083;
+  --color-ink-400: #9298a8;
+  --color-ink-300: #c8ccd6;
+  --color-ink-200: #dfe2e8;
+  --color-ink-100: #eceef2;
+  --color-ink-50: #f5f6f8;
+
+  /* Feedback */
+  --color-success-50: #e8f6f0;
+  --color-success-600: #12805c;
+  --color-warning-50: #fff6e5;
+  --color-warning-700: #9a5b00;
+  --color-danger-50: #fdeef0;
+  --color-danger-600: #c0213a;
+
+  /* Radius hierarchy: controls are tighter than panels */
+  --radius-control: 10px;
+  --radius-panel: 18px;
+
+  --shadow-lift: 0 1px 2px rgb(26 29 41 / 0.06), 0 8px 24px -12px rgb(26 29 41 / 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-50 font-sans text-ink-900 antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Clear keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
